@@ -1,0 +1,477 @@
+{
+	"info": {
+		"_postman_id": "cricket-analysis-api-v1",
+		"name": "Cricket Analysis Backend API",
+		"description": "Complete API testing collection for Cricket Analysis Backend - IMAGE-BASED shot analysis with advanced analytics",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "cricket-analysis"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{jwt_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5000",
+			"type": "string"
+		},
+		{
+			"key": "jwt_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "user_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "analysis_id",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    if (response.user && response.user.id) {",
+									"        pm.environment.set('user_id', response.user.id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"test_player\",\n    \"email\": \"testuser@gmail.com\",\n    \"password\": \"SecurePass123!\",\n    \"first_name\": \"Test\",\n    \"last_name\": \"Player\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					}
+				},
+				{
+					"name": "Login User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    console.log('Full login response:', JSON.stringify(response, null, 2));",
+									"    ",
+									"    // Try multiple possible token locations",
+									"    let token = null;",
+									"    let userId = null;",
+									"    ",
+									"    if (response.access_token) {",
+									"        token = response.access_token;",
+									"        userId = response.user ? response.user.id : response.id;",
+									"    } else if (response.user && response.user.access_token) {",
+									"        token = response.user.access_token;",
+									"        userId = response.user.id;",
+									"    } else if (response.token) {",
+									"        token = response.token;",
+									"        userId = response.user ? response.user.id : response.id;",
+									"    }",
+									"    ",
+									"    if (token) {",
+									"        pm.environment.set('jwt_token', token);",
+									"        console.log('JWT token saved:', token.substring(0, 20) + '...');",
+									"    } else {",
+									"        console.log('ERROR: No token found in response');",
+									"    }",
+									"    ",
+									"    if (userId) {",
+									"        pm.environment.set('user_id', userId);",
+									"        console.log('User ID saved:', userId);",
+									"    }",
+									"} else {",
+									"    console.log('Login failed with status:', pm.response.code);",
+									"    console.log('Error response:', pm.response.text());",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"testuser@gmail.com\",\n    \"password\": \"SecurePass123!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					}
+				},
+				{
+					"name": "Logout User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"logout"
+							]
+						}
+					}
+				},
+				{
+					"name": "Test JWT Token",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const token = pm.environment.get('jwt_token');",
+									"console.log('JWT Token:', token ? token.substring(0, 50) + '...' : 'NOT SET');",
+									"console.log('User ID:', pm.environment.get('user_id'));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"me"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "User Management",
+			"item": [
+				{
+					"name": "Get User Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/profile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"profile"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Analytics",
+			"item": [
+				{
+					"name": "Get Dashboard",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/analytics/user/{{user_id}}/dashboard",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"analytics",
+								"user",
+								"{{user_id}}",
+								"dashboard"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Shot Analytics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/analytics/user/{{user_id}}/shot-analytics?time_period=month",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"analytics",
+								"user",
+								"{{user_id}}",
+								"shot-analytics"
+							],
+							"query": [
+								{
+									"key": "time_period",
+									"value": "month"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Time-based Analytics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/analytics/user/{{user_id}}/time-analytics?granularity=monthly",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"analytics",
+								"user",
+								"{{user_id}}",
+								"time-analytics"
+							],
+							"query": [
+								{
+									"key": "granularity",
+									"value": "monthly"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Analysis",
+			"item": [
+				{
+					"name": "Upload Cricket Image",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201 || pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    if (response.success && response.analysis) {",
+									"        pm.environment.set('analysis_id', response.analysis.id);",
+									"        console.log('Analysis ID saved:', response.analysis.id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"description": "Upload cricket batting image (JPG/PNG)",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "title",
+									"value": "Practice Session Image",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Cricket batting stance analysis",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/analysis/upload",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"analysis",
+								"upload"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Analysis Result",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/analysis/{{analysis_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"analysis",
+								"{{analysis_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get User Analyses",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/analysis/user/{{user_id}}/analyses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"analysis",
+								"user",
+								"{{user_id}}",
+								"analyses"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Health Check",
+			"item": [
+				{
+					"name": "Basic Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"health"
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}

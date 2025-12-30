@@ -1,0 +1,234 @@
+{
+  "techniques": [
+    {
+      "title": "Pull Shot",
+      "description": "A powerful back-foot horizontal bat shot to short-pitched deliveries, aimed to the leg side.",
+      "difficulty": "Intermediate",
+      "keyPoints": [
+        "Move early onto the back foot",
+        "Rotate hips and chest",
+        "Keep eyes on the ball and punch through"
+      ],
+      "drills": [
+        "Short ball throwdowns with progressive pace",
+        "Shadow pull movements focusing on hip rotation",
+        "Reaction nets: coach feeds short balls to random areas"
+      ],
+      "mistakes": [
+        "Lunging forward too early",
+        "Playing across the line and top-edging",
+        "Poor balance and weight on the front foot"
+      ],
+      "icon": "sports_cricket",
+      "color": "#FFB300",
+      "category": "Back Foot",
+      "tutorialUrl": "https://www.youtube.com/watch?v=pullshot",
+      "overview": "The Pull Shot is effective against short-pitched bowling aimed at the body or slightly outside leg stump. It requires quick movement onto the back foot, a compact swing, and strong bottom-hand control.",
+      "metrics": {"backFootWeight": ">60%", "headStable": "true", "hipRotation": "fast"},
+      "phases": [
+        {"title": "Read the ball", "notes": "Watch the length and line; prepare early for short deliveries."},
+        {"title": "Move to back foot", "notes": "Shift weight back and create room by bending the knees."},
+        {"title": "Swing and contact", "notes": "Short, horizontal swing; meet the ball under the eyes and punch through."}
+      ]
+    },
+
+    {
+      "title": "Drive Shot",
+      "description": "Front-foot drive(s) played to full or pitched deliveries, through the off or straight regions of the field.",
+      "difficulty": "Intermediate",
+      "keyPoints": [
+        "Get the front foot to the pitch of the ball",
+        "Play with a vertical bat and straight bat face",
+        "Head over the ball for control and timing"
+      ],
+      "drills": [
+        "Throwdown full-length balls for straight and cover drives",
+        "Front-foot stride practice with soft hands",
+        "Drive to target cones on the off-side and straight"
+      ],
+      "mistakes": [
+        "Overreaching and falling away",
+        "Dropping the head early",
+        "Not timing the ball resulting in slices or top-edges"
+      ],
+      "icon": "outdoor_grill",
+      "color": "#4CAF50",
+      "category": "Front Foot",
+      "tutorialUrl": "https://www.youtube.com/watch?v=driveshot",
+      "overview": "Drive shots rely on a confident forward stride, a straight bat, and precise timing. They're the primary scoring shots to full-length balls when the pitch and timing are right.",
+      "metrics": {"frontFootStride": "toward_pitch", "batFace": "vertical", "contactPoint": "in_front"},
+      "phases": [
+        {"title": "Setup", "notes": "Assess line and shape; take a measured stride towards the ball."},
+        {"title": "Front Foot Placement", "notes": "Plant the front foot toward the ball and keep the head over the line."},
+        {"title": "Drive Execution", "notes": "Use the top-hand to guide the bat with a straight face; accelerate through the ball."}
+      ]
+    },
+
+    {
+      "title": "Leg Glance",
+      "description": "A delicate, wristy glance played to the leg side, using the bowler's pace to guide the ball behind square.",
+      "difficulty": "Easy",
+      "keyPoints": [
+        "Soft hands and late bat face",
+        "Use the ball's pace rather than powering it",
+        "Control the bat angle to steer the ball"
+      ],
+      "drills": [
+        "Glance-to-leg cone drills in the nets",
+        "Wrist-strength and control exercises",
+        "Throwdowns aimed at the pads for placement practice"
+      ],
+      "mistakes": [
+        "Playing with hard hands and losing control",
+        "Trying to power the ball instead of guiding it",
+        "Poor balance and weight transfer"
+      ],
+      "icon": "pan_tool",
+      "color": "#03A9F4",
+      "category": "Front Foot",
+      "tutorialUrl": "https://www.youtube.com/watch?v=legglance",
+      "overview": "The Leg Glance is a controlled shot that requires soft hands and precise timing. It's best played to deliveries on or around leg stump with some pace, guiding the ball behind square using the bowler's speed.",
+      "metrics": {"wristControl": "high", "contactArea": "near_handle", "footwork": "small_adjustments"},
+      "phases": [
+        {"title": "Assess", "notes": "Identify the line and pace; prepare to use the bowler's speed."},
+        {"title": "Late Decision", "notes": "Delay the shot selection until the ball is close to the bat."},
+        {"title": "Glance Execution", "notes": "Open the bat face slightly and use soft hands to steer the ball."}
+      ]
+    }
+  ]
+}
+{
+  "techniques": [
+    {
+      "title": "Pull Shot",
+      "description": "A powerful back-foot horizontal bat shot to short-pitched deliveries, aimed to the leg side.",
+      "difficulty": "Intermediate",
+      "keyPoints": [
+        "Move early onto the back foot",
+        "Rotate hips and chest",
+        "Keep eyes on the ball and punch through"
+      ],
+      "drills": [
+        "Short ball throwdowns with progressive pace",
+        "Shadow pull movements focusing on hip rotation",
+        "Reaction nets: coach feeds short balls to random areas"
+      ],
+      "mistakes": [
+        "Lunging forward too early",
+        "Playing across the line and top-edging",
+        "Poor balance and weight on the front foot"
+      ],
+      "icon": "sports_cricket",
+      "color": "#FFB300",
+      "category": "Back Foot",
+      "tutorialUrl": "https://www.youtube.com/watch?v=pullshot",
+      "overview": "The Pull Shot is effective against short-pitched bowling aimed at the body or slightly outside leg stump. It requires quick movement onto the back foot, a compact swing, and strong bottom-hand control.",
+      "metrics": {"backFootWeight":">60%","headStable":"true","hipRotation":"fast"},
+      "phases": [
+        {"title":"Read the ball","notes":"Watch the length and line; prepare early for short deliveries."},
+        {"title":"Move to back foot","notes":"Shift weight back and create room by bending the knees."},
+        {"title":"Swing and contact","notes":"Short, horizontal swing; meet the ball under the eyes and punch through."},
+        {"title":"Recovery","notes":"Regain balance quickly and be ready for the next ball."}
+      ]
+    },
+
+    {
+      "title": "Drive Shot",
+      "description": "Front-foot drive(s) played to full or pitched deliveries, through the off or straight regions of the field.",
+      "difficulty": "Intermediate",
+      "keyPoints": [
+        "Get the front foot to the pitch of the ball",
+        "Play with a vertical bat and straight bat face",
+        "Head over the ball for control and timing"
+      ],
+      "drills": [
+        "Throwdown full-length balls for straight and cover drives",
+        "Front-foot stride practice with soft hands",
+        "Drive to target cones on the off-side and straight"
+      ],
+      "mistakes": [
+        "Overreaching and falling away",
+        "Dropping the head early",
+        "Not timing the ball resulting in slices or top-edges"
+      ],
+      "icon": "outdoor_grill",
+      "color": "#4CAF50",
+      "category": "Front Foot",
+      "tutorialUrl": "https://www.youtube.com/watch?v=driveshot",
+      "overview": "Drive shots (including cover and straight drives) rely on a confident forward stride, a straight bat, and precise timing. They're the primary scoring shots to full-length balls when the pitch and timing are right.",
+      "metrics": {"frontFootStride":"toward_pitch","batFace":"vertical","contactPoint":"in_front"},
+      "phases": [
+        {"title":"Setup","notes":"Assess line and shape; take a measured stride towards the ball."},
+        {"title":"Front Foot Placement","notes":"Plant the front foot toward the ball and keep the head over the line."},
+        {"title":"Drive Execution","notes":"Use the top-hand to guide the bat with a straight face; accelerate through the ball."},
+        {"title":"Finish","notes":"Follow through with the bat and recover balance."}
+      ]
+    },
+
+    {
+      "title": "Leg Glance",
+      "description": "A delicate, wristy glance played to the leg side, using the bowler's pace to guide the ball behind square.",
+      "difficulty": "Easy",
+      "keyPoints": [
+        "Soft hands and late bat face",
+        "Use the ball's pace rather than powering it",
+        "Control the bat angle to steer the ball"
+      ],
+      "drills": [
+        "Glance-to-leg cone drills in the nets",
+        "Wrist-strength and control exercises",
+        "Throwdowns aimed at the pads for placement practice"
+      ],
+      "mistakes": [
+        "Playing with hard hands and losing control",
+        "Trying to power the ball instead of guiding it",
+        "Poor balance and weight transfer"
+      ],
+      "icon": "pan_tool",
+      "color": "#03A9F4",
+      "category": "Front Foot",
+      "tutorialUrl": "https://www.youtube.com/watch?v=legglance",
+      "overview": "The Leg Glance is a controlled shot that requires soft hands and precise timing. It’s best played to deliveries on or around leg stump with some pace, guiding the ball behind square using the bowler's speed.",
+      "metrics": {"wristControl":"high","contactArea":"near_handle","footwork":"small_adjustments"},
+      "phases": [
+        {"title":"Assess","notes":"Identify the line and pace; prepare to use the bowler's speed."},
+        {"title":"Late Decision","notes":"Delay the shot selection until the ball is close to the bat."},
+        {"title":"Glance Execution","notes":"Open the bat face slightly and use soft hands to steer the ball."},
+        {"title":"Balance","notes":"Finish in control, ready for quick running if needed."}
+      ]
+    },
+
+    {
+      "title": "Sweep Shot",
+      "description": "A cross-batted sweep played to spinners, used to score around the wicket on the leg side.",
+      "difficulty": "Advanced",
+      "keyPoints": [
+        "Get across the line to reach the ball",
+        "Keep head over the ball and get low",
+        "Strong bottom-hand guide to direct the shot"
+      ],
+      "drills": [
+        "Kneeling sweep drills to practice bat path",
+        "Sweep to boundary cone for placement",
+        "Spinner nets with focus on reading flight and dip"
+      ],
+      "mistakes": [
+        "Top-hand dominated swing causing a miss-hit",
+        "Not getting low enough and losing control",
+        "Losing sight of the ball through contact"
+      ],
+      "icon": "gesture",
+      "color": "#9C27B0",
+      "category": "Spin",
+      "tutorialUrl": "https://www.youtube.com/watch?v=sweepshot",
+      "overview": "The sweep shot is used to hit a spinning delivery around the leg side. It requires balance, timing, and the ability to get low and rotate the hips. The batter must read the flight and dip of the ball early and decide whether a conventional or reverse sweep is appropriate.",
+      "metrics": {"idealBackFootPosition":"Inside leg stump","kneeBend":"~45deg","headPosition":"over_ball"},
+      "phases": [
+        {"title":"Read the ball","notes":"Determine spin, flight, and pitch; commit early if sweep is the plan."},
+        {"title":"Move across","notes":"Get the back knee down or across to create the sweep angle; keep eyes level."},
+        {"title":"Contact","notes":"Swing across the line with bottom-hand guidance; meet the ball under the eyes."},
+        {"title":"Finish and recover","notes":"Secure the follow-through and regain position for the next ball."}
+      ]
+    }
+  ]
+}

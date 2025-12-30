@@ -1,0 +1,86 @@
+{
+  "Pull Shot": {
+    "stance_width": {"min": 30, "max": 50, "ideal": 40, "tolerance": 7},
+    "shoulder_alignment": {"min": -20, "max": 20, "ideal": 0, "tolerance": 8},
+    "elbow_angle": {"min": 100, "max": 140, "ideal": 120, "tolerance": 10},
+    "knee_bend": {"min": 20, "max": 40, "ideal": 30, "tolerance": 6},
+    "weight_distribution": -0.3,
+    "difficulty_level": 8,
+    "shot_type": "Back_Foot",
+    "shot_power": "Aggressive",
+    "shot_direction": "Square",
+    "key_points": [
+      "Get on back foot quickly",
+      "Roll wrists to keep ball down",
+      "Transfer weight through the shot"
+    ],
+    "common_mistakes": [
+      "Playing too early",
+      "Not getting into position",
+      "Ball in the air"
+    ]
+  },
+  "Drive": {
+    "stance_width": {"min": 20, "max": 40, "ideal": 30, "tolerance": 5},
+    "shoulder_alignment": {"min": -10, "max": 10, "ideal": 0, "tolerance": 3},
+    "elbow_angle": {"min": 120, "max": 160, "ideal": 140, "tolerance": 8},
+    "knee_bend": {"min": 10, "max": 30, "ideal": 20, "tolerance": 5},
+    "weight_distribution": 0.6,
+    "difficulty_level": 6,
+    "shot_type": "Front_Foot",
+    "shot_power": "Moderate",
+    "shot_direction": "Off_Side",
+    "key_points": [
+      "Transfer weight to front foot",
+      "Keep head steady and over the ball",
+      "Full follow-through towards target"
+    ],
+    "common_mistakes": [
+      "Falling away from the ball",
+      "Playing too early",
+      "Not getting to the pitch"
+    ]
+  },
+  "Leg Glance": {
+    "stance_width": {"min": 20, "max": 40, "ideal": 30, "tolerance": 5},
+    "shoulder_alignment": {"min": -5, "max": 15, "ideal": 5, "tolerance": 4},
+    "elbow_angle": {"min": 120, "max": 150, "ideal": 135, "tolerance": 7},
+    "knee_bend": {"min": 10, "max": 30, "ideal": 20, "tolerance": 5},
+    "weight_distribution": 0.3,
+    "difficulty_level": 5,
+    "shot_type": "Neutral",
+    "shot_power": "Moderate",
+    "shot_direction": "Leg_Side",
+    "key_points": [
+      "Use wrists to guide ball",
+      "Wait for ball to come to you",
+      "Keep shot along ground"
+    ],
+    "common_mistakes": [
+      "Playing too early",
+      "Using too much force",
+      "Not using wrists properly"
+    ]
+  },
+  "Sweep Shot": {
+    "stance_width": {"min": 25, "max": 45, "ideal": 35, "tolerance": 6},
+    "shoulder_alignment": {"min": -10, "max": 25, "ideal": 15, "tolerance": 5},
+    "elbow_angle": {"min": 110, "max": 140, "ideal": 125, "tolerance": 8},
+    "knee_bend": {"min": 30, "max": 60, "ideal": 45, "tolerance": 8},
+    "weight_distribution": 0.4,
+    "difficulty_level": 7,
+    "shot_type": "Front_Foot",
+    "shot_power": "Moderate",
+    "shot_direction": "Square",
+    "key_points": [
+      "Get to pitch of ball",
+      "Keep head over the ball",
+      "Sweep along the ground"
+    ],
+    "common_mistakes": [
+      "Not getting to pitch",
+      "Head falling away",
+      "Playing in the air"
+    ]
+  }
+}

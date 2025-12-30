@@ -1,0 +1,113 @@
+# Environment Variables
+.env
+.env.local
+.env.*.local
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.pyc
+venv/
+venv311/
+env/
+ENV/
+.venv/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+.pnpm-debug.log*
+
+# Build outputs
+build/
+dist/
+dist-ssr/
+*.egg-info/
+*.egg
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# Database
+*.db
+*.sqlite3
+
+# Uploads and temporary files
+uploads/*
+!uploads/.gitkeep
+temp/
+tmp/
+cache/
+nul
+
+# Testing
+.coverage
+.pytest_cache/
+htmlcov/
+coverage/
+
+# Docker
+.dockerignore
+
+# OS specific
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary scripts (development only)
+tmp_*.py
+RESTART_*.bat
+start_*.bat
+test_backend_connection.py
+SYSTEM_VERIFICATION_TEST.py
+
+# Flutter/Dart specific
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+pubspec.lock
+
+# Mobile build outputs
+mobile_app/build/
+mobile_app/.gradle/
+mobile_app/android/.gradle/
+mobile_app/android/app/*.iml
+mobile_app/ios/Flutter/flutter_export_environment.sh
+mobile_app/ios/Pods/
+
+# ML Models (excluded due to large file size - download separately)
+*.h5
+*.pkl
+*.joblib
+models/*.h5
+models/*.pkl
+models/*.joblib
+cricket_analysis_backend/models/*.h5
+cricket_analysis_backend/models/*.pkl
+cricket_analysis_backend/models/*.joblib
