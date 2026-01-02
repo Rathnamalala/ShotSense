@@ -28,26 +28,26 @@
 
 ## Overview
 
-Cricket Analysis Platform is a comprehensive full-stack application that leverages artificial intelligence and computer vision to analyze cricket batting techniques. The system provides real-time pose detection, shot classification, and generates intelligent feedback using Google's Gemini AI to help cricketers improve their technique.
+Cricket Analysis Platform is a comprehensive full-stack application that leverages artificial intelligence and computer vision to analyze cricket batting techniques from images. The system provides pose detection, shot classification, and generates intelligent feedback using Google's Gemini AI to help cricketers improve their technique.
 
 ### Key Highlights
 
 - **Multi-Platform Support**: Web application, mobile app (iOS/Android), and REST API
 - **Advanced AI/ML**: Pose detection with MediaPipe, shot classification with TensorFlow
 - **Intelligent Feedback**: AI-powered coaching insights using Google Gemini
-- **Real-time Analysis**: Process videos and images to analyze batting techniques
-- **Scalable Architecture**: Microservices with Docker, async task processing with Celery
+- **Image Analysis**: Process images to analyze batting techniques
+- **Scalable Architecture**: Microservices with Docker
 - **Secure & Production-Ready**: JWT authentication, role-based access, comprehensive logging
 
 ## Features
 
 ### Core Capabilities
 
-- **Video & Image Analysis**
-  - Upload batting videos or images for analysis
-  - Real-time pose detection and skeletal tracking
+- **Image Analysis**
+  - Upload batting images for analysis
+  - Pose detection and skeletal tracking
   - Joint angle calculations for technique assessment
-  - Frame-by-frame breakdown of batting motion
+  - Detailed breakdown of batting technique
 
 - **Shot Classification**
   - AI-powered recognition of cricket shots (cover drive, pull, cut, etc.)
@@ -77,7 +77,7 @@ Cricket Analysis Platform is a comprehensive full-stack application that leverag
 **Web Application**
 - Responsive design with Tailwind CSS
 - Interactive pose visualization
-- Real-time video analysis
+- Image analysis
 - Advanced analytics charts
 
 **Mobile Application**
@@ -97,10 +97,7 @@ Cricket Analysis Platform is a comprehensive full-stack application that leverag
 | **Caching** | Redis |
 | **AI/ML** | TensorFlow 2.13+, MediaPipe, OpenCV, Google Gemini API |
 | **Authentication** | JWT, bcrypt |
-| **Task Queue** | Celery |
 | **Storage** | AWS S3 / Local filesystem |
-| **Web Server** | Gunicorn + Nginx |
-| **Monitoring** | Prometheus, structlog |
 | **Testing** | pytest, pytest-flask, pytest-cov |
 
 ### Frontend
@@ -148,16 +145,12 @@ The platform follows a microservices architecture with clean separation of conce
          │   (Flask)       │
          └────────┬────────┘
                   │
-    ┌─────────────┼─────────────┐
-    │             │             │
-┌───▼───┐    ┌───▼───┐    ┌───▼────┐
-│MongoDB│    │ Redis │    │ Celery │
-└───────┘    └───────┘    └────────┘
-                               │
-                          ┌────▼─────┐
-                          │ AI/ML    │
-                          │ Pipeline │
-                          └──────────┘
+         ┌────────┼────────┐
+         │        │        │
+    ┌───▼───┐ ┌──▼───┐ ┌──▼──────┐
+    │MongoDB│ │Redis │ │ AI/ML   │
+    └───────┘ └──────┘ │ Pipeline│
+                        └─────────┘
 ```
 
 ### Key Components
@@ -165,7 +158,6 @@ The platform follows a microservices architecture with clean separation of conce
 1. **Backend API (Flask)**
    - RESTful endpoints for authentication, analysis, analytics
    - JWT-based authentication middleware
-   - Async task processing with Celery
    - MongoDB for persistent storage
    - Redis for caching and session management
 
@@ -173,7 +165,7 @@ The platform follows a microservices architecture with clean separation of conce
    - MediaPipe for pose detection
    - TensorFlow for shot classification
    - Google Gemini for intelligent feedback generation
-   - OpenCV for video/image processing
+   - OpenCV for image processing
 
 3. **Frontend (React)**
    - Component-based architecture
@@ -258,9 +250,6 @@ Before you begin, ensure you have the following installed:
    ```bash
    # Development mode
    python run.py
-
-   # Production mode with Gunicorn
-   gunicorn -c gunicorn.conf.py run:app
    ```
 
    The API will be available at `http://localhost:5000`
@@ -342,9 +331,9 @@ Before you begin, ensure you have the following installed:
    - Navigate to `http://localhost:3000`
    - Create an account or log in with existing credentials
 
-2. **Upload Video/Image**
+2. **Upload Image**
    - Click on "New Analysis" button
-   - Select a cricket batting video or image
+   - Select a cricket batting image
    - Wait for the AI to process
 
 3. **View Analysis**
@@ -439,10 +428,9 @@ cricket-analysis/
    ```
 
    This will start:
-   - Backend API (Flask + Gunicorn)
+   - Backend API (Flask)
    - MongoDB
    - Redis
-   - Nginx reverse proxy
 
 2. **Build individual containers**
    ```bash
